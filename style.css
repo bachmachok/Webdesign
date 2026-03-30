@@ -22,6 +22,7 @@ header {
 header h1 {
     font-size: 42px;
     margin-bottom: 10px;
+    animation: fadeDown 1.2s ease;
 }
 
 header p {
@@ -40,16 +41,29 @@ nav ul {
 }
 
 nav a {
+    position: relative;
     text-decoration: none;
     color: white;
     font-weight: bold;
     padding: 10px 16px;
     border-radius: 8px;
-    transition: 0.3s;
+    transition: color 0.3s ease;
 }
 
-nav a:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 2px;
+    background-color: white;
+    transform: scaleX(0);
+    transition: transform 0.3s ease-in-out;
+}
+
+nav a:hover::after {
+    transform: scaleX(1);
 }
 
 main {
@@ -105,12 +119,12 @@ aside p {
     background: #eef5fb;
     border-radius: 16px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
 .sport-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
 }
 
 .badge-top {
@@ -124,12 +138,15 @@ aside p {
     font-weight: bold;
     z-index: 5;
     transform: rotate(12deg);
+    animation: pulseBadge 2s infinite;
 }
 
 .image-box {
     position: relative;
     display: inline-block;
     margin-top: 15px;
+    overflow: hidden;
+    border-radius: 14px;
 }
 
 .image-box img {
@@ -139,6 +156,11 @@ aside p {
     object-fit: cover;
     border-radius: 14px;
     border: 3px solid #d9e8f5;
+    transition: transform 0.5s ease;
+}
+
+.image-box:hover img {
+    transform: scale(1.08);
 }
 
 .image-label {
@@ -150,6 +172,14 @@ aside p {
     padding: 6px 12px;
     border-radius: 10px;
     font-size: 14px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.image-box:hover .image-label {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .slider-controls {
@@ -173,19 +203,20 @@ aside p {
     align-items: center;
     margin-left: 5px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: transform 0.3s ease, background-color 0.3s ease;
     pointer-events: auto;
     font-size: 20px;
+}
+
+.slider-arrow:hover {
+    background-color: #1f78b4;
+    transform: scale(1.15);
 }
 
 .next-arrow {
     float: right;
     margin-right: 5px;
     margin-left: 0;
-}
-
-.slider-arrow:hover {
-    background-color: #1f78b4;
 }
 
 .clear-floats {
@@ -198,11 +229,11 @@ aside p {
     margin: 15px 0;
     border-left: 6px solid #1f78b4;
     border-radius: 12px;
-    transition: 0.3s;
+    transition: transform 0.3s ease, background 0.3s ease;
 }
 
 #features article:hover {
-    transform: scale(1.02);
+    transform: translateX(8px);
     background: #e4f0fa;
 }
 
@@ -224,4 +255,27 @@ footer p {
 
 html {
     scroll-behavior: smooth;
+}
+
+@keyframes pulseBadge {
+    0% {
+        box-shadow: 0 0 0 0 rgba(217, 83, 79, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 14px rgba(217, 83, 79, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(217, 83, 79, 0);
+    }
+}
+
+@keyframes fadeDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
