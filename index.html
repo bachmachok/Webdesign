@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athletic Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Athletic Manager</h1>
+        <p>Веб-застосунок для зберігання та аналізу відеозаписів легкоатлетичних спроб</p>
+
+        <nav>
+            <ul>
+                <li><a href="#about">Про застосунок</a></li>
+                <li><a href="#sports">Види спорту</a></li>
+                <li><a href="#features">Можливості</a></li>
+                <li><a href="#security">Безпека</a></li>
+                <li><a href="#settings">Налаштування</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>Про застосунок</h2>
+            <p>
+                Athletic Manager — це веб-застосунок для зберігання та аналізу
+                відеозаписів легкоатлетичних спроб. Система допомагає тренерам
+                і спортсменам зручно впорядковувати тренування та змагання.
+            </p>
+            <p>
+                Користувач може створювати категорії спроб, додавати окремі відео,
+                переглядати результати та аналізувати техніку виконання.
+            </p>
+        </section>
+
+        <section id="sports">
+            <h2>Основні види легкої атлетики</h2>
+
+            <div class="sports-wrapper">
+                <div class="slider-controls">
+                    <div class="slider-arrow prev-arrow">&#9664;</div>
+                    <div class="slider-arrow next-arrow">&#9654;</div>
+                    <div class="clear-floats"></div>
+                </div>
+
+                <article class="sport-card">
+                    <div class="badge-top">Популярно</div>
+                    <h3>Метання</h3>
+                    <p>
+                        У застосунку можна зберігати та аналізувати відео спроб у
+                        метаннях, зокрема техніку виконання, положення корпусу та
+                        кут вильоту снаряда.
+                    </p>
+                    <div class="image-box">
+                        <img src="метання.jfif" alt="Фото метання в легкій атлетиці" width="300">
+                        <div class="image-label">Athletic Manager</div>
+                    </div>
+                </article>
+
+                <article class="sport-card">
+                    <h3>Стрибки</h3>
+                    <p>
+                        Athletic Manager дає змогу переглядати та систематизувати
+                        відеозаписи стрибкових дисциплін для подальшого технічного аналізу.
+                    </p>
+                    <div class="image-box">
+                        <img src="Стрибки.jfif" alt="Фото стрибків у легкій атлетиці" width="300">
+                        <div class="image-label">Training</div>
+                    </div>
+                </article>
+
+                <article class="sport-card">
+                    <h3>Біг</h3>
+                    <p>
+                        У системі можна зберігати записи бігових вправ і стартів для
+                        оцінки швидкості, техніки та результатів спортсмена.
+                    </p>
+                    <div class="image-box">
+                        <img src="Біг.jfif" alt="Фото бігу в легкій атлетиці" width="300">
+                        <div class="image-label">Competition</div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2>Основні можливості</h2>
+
+            <article>
+                <h3>Категорії спроб</h3>
+                <p>
+                    Користувач може створювати категорії двох типів: Training
+                    для тренувань і Competition для змагань. Для кожної категорії
+                    зберігаються місце проведення, дата та додаткова інформація.
+                </p>
+            </article>
+
+            <article>
+                <h3>Дані про відео</h3>
+                <p>
+                    Для кожного відео фіксуються дисципліна, результат у метрах
+                    або секундах, номер спроби, місце в протоколі, час виконання
+                    та дата створення запису.
+                </p>
+            </article>
+
+            <article>
+                <h3>Анотації</h3>
+                <p>
+                    Система підтримує створення анотацій до відео у форматі JSON.
+                    Це дає змогу позначати технічні моменти, положення корпусу
+                    або інші важливі деталі на кадрі.
+                </p>
+            </article>
+        </section>
+
+        <aside>
+            <h2>Додаткова інформація</h2>
+            <p>
+                Athletic Manager може використовуватися в спортивних школах,
+                клубах, секціях і для індивідуальної роботи спортсмена з тренером.
+            </p>
+        </aside>
+
+        <section id="security">
+            <h2>Безпека доступу</h2>
+            <p>
+                Доступ до внутрішніх сторінок захищено за допомогою OTP-авторизації.
+                Користувач вводить email, отримує одноразовий 6-значний код і
+                підтверджує вхід до системи.
+            </p>
+        </section>
+
+        <section id="settings">
+            <h2>Налаштування інтерфейсу</h2>
+            <p>
+                У застосунку передбачено вибір мови інтерфейсу, а також перемикання
+                між світлою та темною темою оформлення.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Email: support@athleticmanager.com</p>
+        <p>&copy; 2026 Athletic Manager. Усі права захищено.</p>
+    </footer>
+
+</body>
+</html>
